@@ -27,8 +27,8 @@ document.addEventListener('wpcf7mailsent', function(event) {
 
 </script>
 ```
-Download many
 ```
+Download many
 <script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
 <script>
     document.addEventListener('wpcf7mailsent', function(event) {

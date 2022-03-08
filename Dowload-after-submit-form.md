@@ -16,6 +16,7 @@ Vd [download id="63"]
 Link http://localhost:8080/lengkeng/wp-admin/plugin-install.php?tab=plugin-information&plugin=header-and-footer-scripts&TB_iframe=true&width=600&height=550
 
 ```
+Download 1
 <script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
 <script >
 document.addEventListener('wpcf7mailsent', function(event) {
@@ -26,7 +27,29 @@ document.addEventListener('wpcf7mailsent', function(event) {
 
 </script>
 ```
+Download many
+```
+<script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+<script>
+    document.addEventListener('wpcf7mailsent', function(event) {
+        const downloadBtns = $(".download-link");
 
+        if(downloadBtns && downloadBtns.length){
+            for(let index = 0; index < downloadBtns.length; index++){
+                if(index == 0){
+                    let download = downloadBtns[index];
+                    download.click();
+                } else {
+                    setTimeout(function() {
+                        let download = downloadBtns[index];
+                        download.click();
+                    }, 2000);
+                }
+            }
+        }
+    }, false);
+</script>
+```
 ### Tạo 1 post mới
 Add form đã tạo + Add short code đã tạo
 

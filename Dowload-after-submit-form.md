@@ -65,3 +65,37 @@ Add form đã tạo + Add short code đã tạo
 ```
 + Sau khi submit form thì click vào link download
 
+
+### Mở rộng. Chỉ ẩn link với các tài khoản chưa submit, Tối đa 1 ngày
+```
+<script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+<script>
+    document.addEventListener('wpcf7mailsent', function(event) {
+      localStorage.setItem('submittedTime', new Date().getTime() );
+    }, false);
+
+    window.onload = (event) => {
+            let submittedTime =  localStorage.getItem('submittedTime' );
+            let currentTime = new Date().getTime();
+            let oneDay = 86400000; // Milliseconds
+            let divsToHide = document.getElementsByClassName("download-link"); //divsToHide is an array
+            if(divsToHide && divsToHide.length){
+                console.log(currentTime - Number(submittedTime))
+                if(
+                    submittedTime && 
+                    (Number(currentTime) - Number(submittedTime) < oneDay) 
+                ){
+                    for(let i = 0; i < divsToHide.length; i++){
+                        divsToHide[i].style.display = "block"; // depending on what you're doing
+                    }
+                } else {
+                    for(let i = 0; i < divsToHide.length; i++){
+                        divsToHide[i].style.display = "none"; // depending on what you're doing
+                    }
+                }
+            }
+    };
+
+</script>
+
+```

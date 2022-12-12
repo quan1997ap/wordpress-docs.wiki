@@ -5,7 +5,7 @@ https://wbcomdesigns.com/snippet/contact-form-7-hooks-use/
 
 ### 2. Base hook
 
-**Cách 1: **
+**Cách 1:**
 ```
 wpcf7:invalid
 wpcf7:spam
